@@ -1,0 +1,124 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.68kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 270B 0.0s done
+#2 DONE 0.1s
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 676B 0.0s done
+#3 DONE 0.1s
+
+#4 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#4 DONE 0.0s
+
+#5 [frontend internal] load metadata for docker.io/library/nginx:1.28-alpine
+#5 DONE 0.0s
+
+#6 [backend internal] load metadata for docker.io/library/python:3.13-slim
+#6 DONE 0.0s
+
+#7 [backend internal] load .dockerignore
+#7 transferring context: 32B
+#7 transferring context: 83B 0.0s done
+#7 DONE 0.0s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 88B done
+#8 DONE 0.0s
+
+#9 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#9 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 0.0s done
+#9 DONE 0.0s
+
+#10 [frontend build 1/6] FROM docker.io/library/node:22-alpine@sha256:0e1754758c2df4cfa3e68d59e2e1b7374bb7fd9ea6328eaaacf15cc934af8202
+#10 resolve docker.io/library/node:22-alpine@sha256:0e1754758c2df4cfa3e68d59e2e1b7374bb7fd9ea6328eaaacf15cc934af8202 0.0s done
+#10 DONE 0.0s
+
+#11 [backend 1/9] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+#11 resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 0.0s done
+#11 DONE 0.0s
+
+#12 [backend internal] load build context
+#12 transferring context: 97.91kB 0.0s done
+#12 DONE 0.1s
+
+#13 [backend 4/9] RUN pip install -r requirements.lock && (id -u companion >/dev/null 2>&1 || useradd --uid 10001 --create-home companion)
+#13 CACHED
+
+#14 [backend 2/9] WORKDIR /app
+#14 CACHED
+
+#15 [backend 6/9] COPY companion ./companion
+#15 CACHED
+
+#16 [backend 5/9] RUN rm -rf /app/companion /app/tests /project/backend /project/profile.json
+#16 CACHED
+
+#17 [backend 3/9] COPY requirements.lock ./
+#17 CACHED
+
+#18 [backend 7/9] COPY tests ./tests
+#18 CACHED
+
+#19 [frontend internal] load build context
+#19 transferring context: 217.70kB 0.0s done
+#19 DONE 0.0s
+
+#20 [backend 8/9] COPY . /project/backend
+#20 DONE 0.0s
+
+#21 [frontend build 2/6] WORKDIR /app
+#21 CACHED
+
+#22 [frontend build 3/6] COPY package*.json ./
+#22 CACHED
+
+#23 [frontend build 4/6] RUN npm ci
+#23 CACHED
+
+#24 [frontend build 5/6] COPY . .
+#24 CACHED
+
+#25 [frontend stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#25 CACHED
+
+#26 [frontend build 6/6] RUN npm run build
+#26 CACHED
+
+#27 [frontend stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#27 CACHED
+
+#28 [frontend] exporting to image
+#28 exporting layers done
+#28 exporting manifest sha256:691e18d5f60d751cf5cc3f9162b6f4f05dcfbdf03a84d859c26a85104a809de7 done
+#28 exporting config sha256:29dc6e4189e5a94ba0da08da5785a4d21d288b9b50b48e3440e8a2c8734d67a5 done
+#28 exporting attestation manifest sha256:80118a2a6ab0d263e20a146a6b049b87121bb7aea65385b7fe60503f41b65240 0.0s done
+#28 exporting manifest list sha256:1a8547e33787e26fe616479f930f85e059602bd1b6d891d0bcb9411344aeddbb 0.0s done
+#28 naming to docker.io/library/mcp-ch27-companion-frontend:local done
+#28 unpacking to docker.io/library/mcp-ch27-companion-frontend:local
+#28 ...
+
+#29 [backend 9/9] COPY profile.json /project/profile.json
+#29 DONE 0.1s
+
+#28 [frontend] exporting to image
+#28 unpacking to docker.io/library/mcp-ch27-companion-frontend:local 0.0s done
+#28 DONE 0.3s
+
+#30 [frontend] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#31 [backend] exporting to image
+#31 exporting layers 0.1s done
+#31 exporting manifest sha256:657ecfb0f8bcc3125724d3152db25f598453f959d96a1833fda60e43a286714c 0.0s done
+#31 exporting config sha256:5c5bd1e47b6803fc603cca8a357c87c3770c98e4b069995a1181e48f737f5693 0.0s done
+#31 exporting attestation manifest sha256:ba2d93e2e637be3b38425e6a24169d8fadae8ffe46f444520f1e492646fd33d0 0.0s done
+#31 exporting manifest list sha256:2640f4e6208da61fb2978f97c4f9a0e8a5dabcd46ae665655e4371e0b0f4b61a 0.0s done
+#31 naming to docker.io/library/mcp-ch27-companion-backend:local done
+#31 unpacking to docker.io/library/mcp-ch27-companion-backend:local 0.1s done
+#31 DONE 0.5s
+
+#32 [backend] resolving provenance for metadata file
+#32 DONE 0.0s

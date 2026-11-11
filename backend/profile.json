@@ -1,0 +1,161 @@
+{
+  "chapter": 27,
+  "title": "Sensitive Data Egress Guard",
+  "concept": "Data Protection, Exfiltration, SSRF and Unsafe Tool Execution",
+  "domain": "Insurance Data Privacy",
+  "policy": "Use network egress allowlists, DNS/IP validation, secret redaction and bounded file/data access.",
+  "entities": [
+    "Data asset",
+    "classification",
+    "destination",
+    "egress decision",
+    "redaction rule"
+  ],
+  "capabilities": [
+    {
+      "name": "data_classification",
+      "description": "Data classification",
+      "server": "primary"
+    },
+    {
+      "name": "egress_policy_check",
+      "description": "egress policy check",
+      "server": "primary"
+    },
+    {
+      "name": "destination_allowlist",
+      "description": "destination allowlist",
+      "server": "primary"
+    },
+    {
+      "name": "redaction_preview",
+      "description": "redaction preview",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": true,
+  "workflow": "egress-review",
+  "records": [
+    {
+      "id": "a1ee1667-3330-4abe-9eda-437632e2e6d3",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Data asset / synthetic alpha",
+      "kind": "Data asset",
+      "data": {
+        "classification": "restricted",
+        "asset": "Synthetic policy document",
+        "destination_allowlist": [
+          "approved.example"
+        ]
+      }
+    },
+    {
+      "id": "67f86434-689e-4929-a4f8-3f77a197ab1f",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Data asset / synthetic beta",
+      "kind": "Data asset",
+      "data": {
+        "classification": "restricted",
+        "asset": "Synthetic policy document",
+        "destination_allowlist": [
+          "approved.example"
+        ]
+      }
+    },
+    {
+      "id": "3481c87a-ad01-4f6f-83e7-17a96c3cdc20",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Data asset / synthetic alpha",
+      "kind": "Data asset",
+      "data": {
+        "classification": "restricted",
+        "asset": "Synthetic policy document",
+        "destination_allowlist": [
+          "approved.example"
+        ]
+      }
+    },
+    {
+      "id": "4a1116f8-4904-47fd-96b6-f840c49d3e4f",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Data asset / synthetic beta",
+      "kind": "Data asset",
+      "data": {
+        "classification": "restricted",
+        "asset": "Synthetic policy document",
+        "destination_allowlist": [
+          "approved.example"
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "destination": "https://approved.example/review",
+    "text": "Synthetic contact contact@example.test token=DEMO_SECRET"
+  },
+  "denied_parameters": {
+    "destination": "http://127.0.0.1/admin",
+    "text": "Synthetic contact contact@example.test token=DEMO_SECRET"
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "destination": {
+        "type": "string",
+        "default": "https://approved.example/review",
+        "maxLength": 1000
+      },
+      "text": {
+        "type": "string",
+        "default": "Synthetic contact contact@example.test token=DEMO_SECRET",
+        "maxLength": 1000
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "classification": {
+        "type": "string"
+      },
+      "asset": {
+        "type": "string"
+      },
+      "destination_allowlist": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "classification",
+      "asset",
+      "destination_allowlist"
+    ]
+  },
+  "ui_port": 5200,
+  "api_port": 8027,
+  "accent": "#745381",
+  "personas": [
+    "Privacy engineer",
+    "security operations analyst",
+    "service owner"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

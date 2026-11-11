@@ -1,0 +1,15 @@
+
+> mcp-ch27-sensitive-data-egress-guard@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-bVcJo5
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 89ms
+ ✓ src/learning.test.tsx (10 tests) 241ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:18:12
+   Duration  907ms (environment 42%, tests 23%, transform 14%, setup 11%, import 9%, worker 1%)
+
